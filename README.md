@@ -34,7 +34,7 @@ With Corbow, the agent works like a crowbar:
 ## What's inside
 
 - [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) holds every rule. In Claude Code a hook injects it into each session and every subagent, so the rules are always on, like a global `CLAUDE.md`. It is the single source: edit it, then run `node scripts/sync-rules.js` to regenerate the copies other agents read (`rules/corbow.md`, `.cursor/rules/corbow.mdc`). CI fails if a copy is out of date.
-- [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, names left behind after a rename, a writer and reader that disagree, data written before the fix. Report only.
+- [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, names left behind after a rename, a writer and reader that disagree, data written before the fix. Report only; when the agent reviews a change it wrote itself, a fresh subagent does the review.
 - [`/corbow:grill`](skills/grill/SKILL.md) interviews you about a plan before it is built, round by round, each question with a recommended answer. Beyond the plan's own decisions it asks where the change belongs, what it deletes, everything it reaches, and how it will be proven, then writes the settled plan.
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
 
