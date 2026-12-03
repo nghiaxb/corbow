@@ -7,6 +7,8 @@ description: Use when the user asks to review a change, commit, branch or PR, or
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code.
 
+When you wrote the change yourself in this session, hand the review to a fresh subagent, because an author reads their own code as correct. Give it the command that shows the diff, the requirement quoted in full, and the path of this file; it follows sections 1 to 4 itself and returns the report, which you pass on to the user unchanged.
+
 ## 1. Read
 
 - Review what the user names. Nothing named: the uncommitted changes, or the last commit if there are none.
