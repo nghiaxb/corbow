@@ -1,0 +1,22 @@
+# Working on the Corbow repo
+
+This repo ships rules and skills to coding agents. `AGENTS.md` is the shipped rule text for users' agents; this file is for changing the repo itself.
+
+## Rules: one source
+
+- Edit the rules only in `skills/corbow/SKILL.md`, then run `node scripts/sync-rules.js`. It regenerates `AGENTS.md`, `rules/corbow.md` (Antigravity) and `.cursor/rules/corbow.mdc`; CI runs it with `--check` and fails on a stale copy, so never edit those three by hand.
+- `hooks/rules.js` reads the same source for the Claude Code hook, which injects it at session start and into every subagent.
+
+## Versions
+
+Each agent has its own manifest with a `version`: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `gemini-extension.json`. Bump all four together; the `--check` run fails when they differ.
+
+## Skills
+
+- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (`/corbow:<name>`). The manifests pick up `skills/` on their own.
+- Each skill gets an eval case under `evals/<case>/` (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`), run with `claude plugin eval`.
+
+## Before committing
+
+- `node scripts/sync-rules.js --check`, `claude plugin validate .` and, when Antigravity CLI is installed, `agy plugin validate .`.
+- Commit message: one line, Conventional Commits, followed by a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`.

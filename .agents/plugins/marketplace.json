@@ -1,0 +1,21 @@
+{
+  "name": "corbow",
+  "interface": {
+    "displayName": "Corbow"
+  },
+  "plugins": [
+    {
+      "name": "corbow",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/nghiaxb/corbow.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

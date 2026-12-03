@@ -1,6 +1,6 @@
 ---
 name: corbow
-description: Use when the user asks to see or re-read the corbow rules, or when they are missing from context. The plugin hook already injects them at session start, so ordinary coding tasks need no invocation.
+description: Use when the user asks to see or re-read the corbow rules, or when they are missing from context. They are usually loaded already (by the plugin hook, AGENTS.md or an always-on rule), so ordinary coding tasks need no invocation.
 ---
 
 # Corbow

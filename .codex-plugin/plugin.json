@@ -1,0 +1,20 @@
+{
+  "name": "corbow",
+  "version": "0.1.0",
+  "description": "Engineering discipline for coding agents: trace the data, change in one sweep, verify against an independent source.",
+  "author": { "name": "nghiaxb", "url": "https://github.com/nghiaxb" },
+  "homepage": "https://github.com/nghiaxb/corbow",
+  "repository": "https://github.com/nghiaxb/corbow",
+  "license": "MIT",
+  "keywords": ["guidelines", "best-practices", "coding", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Corbow",
+    "shortDescription": "Pries the rot out instead of patching over it",
+    "developerName": "nghiaxb",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/nghiaxb/corbow",
+    "logo": "./assets/logo.png"
+  }
+}
