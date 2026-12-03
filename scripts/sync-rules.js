@@ -12,7 +12,6 @@ const note =
 const body = `${note}\n\n${rules()}\n`;
 
 const targets = {
-  "AGENTS.md": body,
   "rules/corbow.md": "---\ntrigger: always_on\n---\n\n" + body,
   ".cursor/rules/corbow.mdc":
     "---\ndescription: Corbow engineering rules: trace the data, change in one sweep, verify against an independent source.\nalwaysApply: true\n---\n\n" +

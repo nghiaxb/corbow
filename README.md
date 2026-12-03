@@ -33,7 +33,7 @@ With Corbow, the agent works like a crowbar:
 
 ## What's inside
 
-- [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) holds every rule. In Claude Code a hook injects it into each session and every subagent, so the rules are always on, like a global `CLAUDE.md`. It is the single source: edit it, then run `node scripts/sync-rules.js` to regenerate the copies other agents read (`AGENTS.md`, `rules/corbow.md`, `.cursor/rules/corbow.mdc`). CI fails if a copy is out of date.
+- [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) holds every rule. In Claude Code a hook injects it into each session and every subagent, so the rules are always on, like a global `CLAUDE.md`. It is the single source: edit it, then run `node scripts/sync-rules.js` to regenerate the copies other agents read (`rules/corbow.md`, `.cursor/rules/corbow.mdc`). CI fails if a copy is out of date.
 - [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, names left behind after a rename, a writer and reader that disagree, data written before the fix. Report only.
 - [`/corbow:grill`](skills/grill/SKILL.md) interviews you about a plan before it is built, round by round, each question with a recommended answer. Beyond the plan's own decisions it asks where the change belongs, what it deletes, everything it reaches, and how it will be proven, then writes the settled plan.
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
@@ -63,10 +63,10 @@ From a local folder, give its path instead of `nghiaxb/corbow`. The hook needs `
 | Agent | Install | What you get |
 |---|---|---|
 | Antigravity CLI | `agy plugin install https://github.com/nghiaxb/corbow` | Skills, plus the rules as an always-on rule. Verified with Antigravity CLI 1.5.21. |
-| Gemini CLI | `gemini extensions install https://github.com/nghiaxb/corbow` | The rules from `AGENTS.md` as always-on context. Not yet verified. |
-| Codex | `codex plugin marketplace add nghiaxb/corbow`, then `codex plugin add corbow@corbow` | Skills. For the always-on rules, copy [`AGENTS.md`](AGENTS.md) to `~/.codex/AGENTS.md` or your project root. Not yet verified. |
+| Gemini CLI | `gemini extensions install https://github.com/nghiaxb/corbow` | The rules from `skills/corbow/SKILL.md` as always-on context. Not yet verified. |
+| Codex | `codex plugin marketplace add nghiaxb/corbow`, then `codex plugin add corbow@corbow` | Skills. For the always-on rules, copy the body of [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) (below the frontmatter) into `~/.codex/AGENTS.md` or your project's `AGENTS.md`. Not yet verified. |
 | Cursor | Copy [`.cursor/rules/corbow.mdc`](.cursor/rules/corbow.mdc) into your project's `.cursor/rules/` | The rules, always applied. |
-| Any agent that reads `AGENTS.md` (Copilot CLI, Zed, Amp, Jules, OpenCode…) | Copy [`AGENTS.md`](AGENTS.md) into your project root | The rules. |
+| Any agent that reads `AGENTS.md` (Copilot CLI, Zed, Amp, Jules, OpenCode…) | Copy the body of [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) (below the frontmatter) into your project's `AGENTS.md` | The rules. |
 
 ## Evals
 

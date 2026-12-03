@@ -1,43 +1,22 @@
-<!-- Generated from skills/corbow/SKILL.md by scripts/sync-rules.js. Edit that file, then run the script. -->
+# Working on the Corbow repo
 
-# Corbow
+This repo ships rules and skills to coding agents. This file is for changing the repo itself; the rules users get live in `skills/corbow/SKILL.md`.
 
-## Engineering
+## Rules: one source
 
-- For non-trivial work, **trace** the data first: where it is written, where it is read, and what it means there (unit, format, nullability, timing). Judge by those sites, not by names: a writer and a reader that disagree on the meaning are the defect. For bugs, reproduce when practical and trace back to where the wrong behaviour starts.
-- Ask only when ambiguity would materially change the result; otherwise state a reasonable assumption and proceed.
-- Surface confirmed technical problems and meaningful tradeoffs; carry on past minor concerns.
-- Put a fix or a new requirement where it belongs in the flow: change or delete the existing logic there so the flow is right on its own, rather than layering a guard, flag, special-case branch or wrapper on top. A layered patch leaves the wrong logic in place for the next reader and the next bug.
-- When fixes keep coming (a second fix for the same problem fails, or a second review round finds new bugs in code you just fixed), stop patching, because more patches only hide a design problem: name the root cause and the design change it needs, and bring that to the user.
-- Treat review findings as **claims**: check each against the code and the requirement, fix what holds, and answer the rest with the reason.
-- Change in one **sweep**: grep every name the thing goes by (casing variants, string keys, config, CLI flags, docs, comments, memory), update all hits and remove what the change made obsolete in the same pass, then grep again. Dropping or replacing something deletes it at its source, so only the new thing remains; a leftover shim, dead flag or "do not use X" note misleads the next reader, human or agent. Zero leftovers means done.
-- **Verify** with the smallest relevant test, check or build before claiming completion, against an independent source (requirement, old system, real data), never the code being checked. State clearly what was skipped or not verified, and any risk the user must know.
+- Edit the rules only in `skills/corbow/SKILL.md`, then run `node scripts/sync-rules.js`. It regenerates `rules/corbow.md` (Antigravity) and `.cursor/rules/corbow.mdc`; CI runs it with `--check` and fails on a stale copy, so never edit those two by hand.
+- `hooks/rules.js` reads the same source for the Claude Code hook, which injects it at session start and into every subagent. Gemini CLI loads the same file through `contextFileName`.
 
-## Code
+## Versions
 
-- Follow the existing architecture, conventions, naming and patterns.
-- Prefer, in order: no new code (does it need to exist?) → reuse existing code → standard library → native platform/framework features → installed dependencies → minimal custom code.
-- Write the simplest correct solution: only what the task needs today, with error handling for cases that can actually happen. Catch an error only where you can handle it; let the rest surface.
-- Keep changes surgical: every changed line traces to the request or to the sweep it needs.
-- Prefer clear, boring code over clever code.
-- Name non-obvious values when it improves clarity; leave obvious one-off literals inline.
-- Keep correctness, security, trust-boundary validation, data integrity, necessary error handling and accessibility intact while simplifying.
+Each agent has its own manifest with a `version`: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `gemini-extension.json`. Bump all four together; the `--check` run fails when they differ.
 
-## Comments
+## Skills
 
-- Comment only when necessary; explain **why**, not the obvious what.
-- Keep comments concise: state the rule itself so it reads without the docs; update or remove outdated comments.
+- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (`/corbow:<name>`). The manifests pick up `skills/` on their own.
+- Each skill gets an eval case under `evals/<case>/` (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`), run with `claude plugin eval`.
 
-## Git
+## Before committing
 
-- Commit only when the user asks.
-- Commit message: **one line**, Conventional Commits (`fix: …`), under ~72 characters, saying what changed. The why and where the idea came from go in the PR/MR.
-
-## Memory
-
-- Before saving a memory, look for an older one on the same subject and edit or delete it in place, so only the current rule remains.
-
-## Communication
-
-- Reply in the user's language, in simple natural wording; avoid academic or overly technical phrasing.
-- When a technical term is necessary, explain it briefly in plain words.
+- `node scripts/sync-rules.js --check`, `claude plugin validate .` and, when Antigravity CLI is installed, `agy plugin validate .`.
+- Commit message: one line, Conventional Commits, followed by a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`.
