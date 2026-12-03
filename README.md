@@ -40,7 +40,7 @@ One skill, [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md), holds every rule.
 From GitHub:
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add nghiaxb/corbow
 /plugin install corbow@corbow
 ```
 
