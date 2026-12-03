@@ -35,7 +35,17 @@ With Corbow, the agent works like a crowbar:
 
 - [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) holds every rule. A SessionStart hook injects it at the start of each session, so the rules are always on, like a global `CLAUDE.md`. Edit that one file to change the rules.
 - [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, names left behind after a rename, a writer and reader that disagree, data written before the fix. Report only.
+- [`/corbow:grill`](skills/grill/SKILL.md) interviews you about a plan before it is built, round by round, each question with a recommended answer. Beyond the plan's own decisions it asks where the change belongs, what it deletes, everything it reaches, and how it will be proven, then writes the settled plan.
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
+
+The three skills point to each other, as suggestions you choose to run:
+
+```
+grill ──settled plan──► build ──► review
+  ▲                                 │
+  │ second fix failed               │ cause unclear
+  └────────── diagnose ◄────────────┘
+```
 
 ## Install (Claude Code)
 

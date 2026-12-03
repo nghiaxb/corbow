@@ -11,7 +11,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 - Review what the user names. Nothing named: the uncommitted changes, or the last commit if there are none.
 - Read the diff, then the code around it: callers of every changed function, what it calls, its tests and docs.
-- Find the requirement (issue, PR description, the user's words). With none, say so and review against the code alone.
+- Find the requirement (issue, PR description, a settled plan from `/corbow:grill`, the user's words). With none, say so and review against the code alone.
 
 **Done:** you can say what the change does and what it was meant to do.
 
@@ -33,7 +33,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 - Give a concrete case: this input or situation leads to this wrong result, or this leftover misleads this reader. A finding without a case is a worry, so drop it.
 - Re-read the lines to confirm it: the caller exists, the value can be empty, the code is unused.
-- Propose the fix where it belongs in the flow, preferring one that deletes code.
+- Propose the fix where it belongs in the flow, preferring one that deletes code. When the cause is unclear, the fix is to suggest `/corbow:diagnose` for the user to run.
 
 ## 4. Report
 
