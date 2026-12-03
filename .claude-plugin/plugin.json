@@ -1,6 +1,6 @@
 {
   "name": "corbow",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "description": "Engineering discipline for coding agents: trace the data, change in one sweep, verify against an independent source.",
   "author": { "name": "nghiaxb", "url": "https://github.com/nghiaxb" },
   "homepage": "https://github.com/nghiaxb/corbow",
