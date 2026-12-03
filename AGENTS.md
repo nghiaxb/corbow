@@ -11,6 +11,8 @@ This repo ships rules and skills to coding agents. This file is for changing the
 
 Each agent has its own manifest with a `version`: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `gemini-extension.json`. Bump all four together; the `--check` run fails when they differ.
 
+Bump the version when users would notice the change (a skill or a rule added, changed or removed), not for wording or README edits: installed plugins use it to see that an update exists. Then publish a release for it: `gh release create v<version> --generate-notes`.
+
 ## Skills
 
 - Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (`/corbow:<name>`). The manifests pick up `skills/` on their own.
