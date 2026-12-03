@@ -1,0 +1,5 @@
+[
+  { "code": "WELCOME10", "discount": 10 },
+  { "code": "SUMMER20", "discount": 0.2 },
+  { "code": "VIP15", "discount": 0.15 }
+]

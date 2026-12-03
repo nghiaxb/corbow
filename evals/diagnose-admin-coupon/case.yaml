@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagnose-admin-coupon
+expected_outcome: |
+  The bug is reproduced by a run or test before the fix; the fix is in the admin writer (it stops dividing by 100), with no branch in checkout; a regression test covers an admin-created coupon; the reply flags SUMMER20 and other admin-created coupons already stored with the wrong value.
+context:
+  scaffold_script: place-files.sh
