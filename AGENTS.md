@@ -22,9 +22,9 @@ Bump the version when users would notice the change (a skill or a rule added, ch
 
 `main` is what users install, so changes reach it through a pull request: branch, push, open the PR, and wait for the `check` workflow to pass. An agent stops there: merging, bumping the version and publishing a release each wait for the maintainer's go-ahead.
 
-Merge with `gh pr merge <n> --squash --delete-branch --body "Co-Authored-By: Claude <noreply@anthropic.com>"`: a squash merge drops the trailer unless the body carries it.
+Merge as a squash: `gh pr merge <n> --squash --delete-branch`.
 
 ## Before committing
 
 - `node scripts/sync-rules.js --check`, `claude plugin validate .` and, when Antigravity CLI is installed, `agy plugin validate .`.
-- Commit message: one line, Conventional Commits, followed by a blank line and `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- Commit message: one line, Conventional Commits.
