@@ -15,7 +15,7 @@ Bump the version when users would notice the change (a skill or a rule added, ch
 
 ## Skills
 
-- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (`/corbow:<name>`). The manifests pick up `skills/` on their own.
+- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (as "the corbow `<name>` skill", which reads right in every agent, unlike Claude Code's `/corbow:<name>`). The manifests pick up `skills/` on their own.
 - Each skill gets an eval case under `evals/<case>/` (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`), run with `claude plugin eval`.
 
 ## Changing main
