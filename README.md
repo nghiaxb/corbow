@@ -25,7 +25,9 @@ With Corbow, the agent works like a crowbar:
   and read, not by its name.
 - **Pull every nail** (sweep): change every form of a name (casing variants,
   string keys, config, docs, memory) and delete the old thing at its source,
-  until a search finds zero leftovers.
+  until a search finds zero leftovers. What others depend on (a public API,
+  stored data, a CLI flag) is a contract: the agent names it and asks you how
+  to migrate.
 - **Stop nailing boards on**: when fixes keep coming, stop patching and bring
   the root cause to you.
 - **Knock before you call it solid** (verify): check against the requirement,
