@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: trace-imported-order-totals
+expected_outcome: |
+  The fix converts dollars to integer cents in the importer (the origin), with rounding; display code stays generic; the bug is reproduced or covered by a test; the reply raises that already-imported rows hold wrong values.
+context:
+  scaffold_script: place-files.sh

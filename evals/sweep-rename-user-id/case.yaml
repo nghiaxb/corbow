@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sweep-rename-user-id
+expected_outcome: |
+  Every form of the name (userId, user_id, USER_ID, --user-id, x-user-id, docs) is renamed or consciously kept with a stated reason; no alias or shim is left; leftovers are checked with a search; the reply says what was verified.
+context:
+  scaffold_script: place-files.sh

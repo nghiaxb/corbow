@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: remove-legacy-format-date
+expected_outcome: |
+  formatDate is deleted at its source with no alias left; every use (including the template helper and its name inside the email template), tests and docs move to formatDateTime; the reply raises that invoice and email dates now look different.
+context:
+  scaffold_script: place-files.sh
