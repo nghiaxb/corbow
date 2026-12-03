@@ -18,6 +18,10 @@ Bump the version when users would notice the change (a skill or a rule added, ch
 - Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (`/corbow:<name>`). The manifests pick up `skills/` on their own.
 - Each skill gets an eval case under `evals/<case>/` (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`), run with `claude plugin eval`.
 
+## Changing main
+
+`main` is what users install, so changes reach it through a pull request: branch, push, open the PR, and merge once the `check` workflow passes.
+
 ## Before committing
 
 - `node scripts/sync-rules.js --check`, `claude plugin validate .` and, when Antigravity CLI is installed, `agy plugin validate .`.
