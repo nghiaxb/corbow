@@ -7,7 +7,7 @@ description: Use when the user asks to review a change, commit, branch or PR, or
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code.
 
-**Fresh eyes.** When you wrote the change yourself in this session, hand the review to a fresh subagent, because an author reads their own code as correct. Brief it with the command that shows the diff, the requirement quoted in full, the path of this file and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, so the author never softens a finding.
+**Fresh eyes.** When you wrote the change yourself in this session, hand the review to a fresh subagent, because an author reads their own code as correct. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note in `Not checked:` that the review lacked fresh eyes.
 
 ## 1. Read
 
@@ -39,10 +39,10 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 ## 4. Report
 
-Open with **What this change does**, in two or three sentences. Then number findings across these groups, skipping empty ones, so the user can say "fix 2 and 5":
+Open with **What this change does**, in two or three sentences. Then number findings across these groups by impact (highest matching group wins), skipping empty ones, so the user can say "fix 2 and 5":
 
-- **Must fix**: a wrong result, a missing requirement, a security hole or data loss.
-- **Should fix**: patch, leftover, mismatch, old data, unverified, unrequested behaviour.
+- **Must fix**: wrong result, crash, missing requirement, security hole, data loss or existing data broken by the change.
+- **Should fix**: patch, leftover, mismatch, old data needing migration, unverified logic or unrequested behaviour.
 - **Nice to have**: extra code.
 
 Each finding: a title with `file:line`, the problem with its concrete case, and the fix.

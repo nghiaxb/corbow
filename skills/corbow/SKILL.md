@@ -1,6 +1,6 @@
 ---
 name: corbow
-description: Use when the user asks to see or re-read the corbow rules, or when they are missing from context. They are usually loaded already (by the plugin hook, AGENTS.md or an always-on rule), so ordinary coding tasks need no invocation.
+description: Use only when the user asks to view or reload the corbow rules and they are not already in context.
 ---
 
 # Corbow
@@ -20,11 +20,10 @@ description: Use when the user asks to see or re-read the corbow rules, or when 
 
 - Follow the existing architecture, conventions, naming and patterns.
 - Prefer, in order: no new code (does it need to exist?) → reuse existing code → standard library → native platform/framework features → installed dependencies → minimal custom code.
-- Write the simplest correct solution: only what the task needs today, with error handling for cases that can actually happen. Catch an error only where you can handle it; let the rest surface.
+- Write the simplest solution that fits today's task while keeping correctness, security, trust-boundary validation, data integrity and accessibility intact. Handle errors that can actually happen, only where you can handle them; let the rest surface.
 - Keep changes surgical: every changed line traces to the request or to the sweep it needs.
 - Prefer clear, boring code over clever code.
 - Name non-obvious values when it improves clarity; leave obvious one-off literals inline.
-- Keep correctness, security, trust-boundary validation, data integrity, necessary error handling and accessibility intact while simplifying.
 
 ## Comments
 
@@ -42,5 +41,4 @@ description: Use when the user asks to see or re-read the corbow rules, or when 
 
 ## Communication
 
-- Reply in the user's language, in simple natural wording; avoid academic or overly technical phrasing.
-- When a technical term is necessary, explain it briefly in plain words.
+- Reply in the user's language, in plain, natural words; briefly explain unfamiliar technical terms.

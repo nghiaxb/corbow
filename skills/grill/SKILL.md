@@ -11,11 +11,13 @@ Interview the user about a plan until every decision is settled and the plan put
 
 Read the plan and the code, docs and data it touches until you can say how that part works today. Facts are yours to find: look them up, with a subagent for wide searches, and never ask the user what the project already answers. Decisions are the user's.
 
-When the plan does not say why it exists, the first round is one open question with no options: what problem this solves, and for whom.
+**Done:** you have read the code, callers, writers, readers and data the plan touches, and can describe how that part works today.
+
+When the problem or goal is missing from both the plan and the prompt, make round 1 a single open question with no options: what problem this solves, and for whom.
 
 ## 2. Grill in rounds
 
-Map the plan as a decision tree: each decision opens the ones that depend on it. The **frontier** is every decision whose prerequisites are settled. Each round, ask the whole frontier, numbered. Tag each question with the crowbar question it comes from (section 3), or `Plan` for the plan's own decisions, so the user sees which side of the plan is being pried at. Give each your recommended answer and its reason, worded so "yes" accepts it. Ask only what would change what gets built. Then wait for the answers and recompute the frontier.
+Map the plan as a decision tree: each decision opens the ones that depend on it. The **frontier** is every decision whose prerequisites are settled. Each round, ask the frontier, numbered—at most 5 highest-impact decisions per round, carrying the rest to the next round. Tag each question with the crowbar question it comes from (section 3), or `Plan` for the plan's own decisions, so the user sees which side of the plan is being pried at. Give each your recommended answer and its reason, worded so "yes" accepts it. Ask only what would change what gets built. Then wait for the answers and recompute the frontier.
 
 ```
 ### 1 · PLACE · <short title>
@@ -29,12 +31,12 @@ Map the plan as a decision tree: each decision opens the ones that depend on it.
 
 ## 3. Crowbar questions
 
-Put each of these to the plan alongside its own open decisions. Skip one the plan or the code already answers, and say so in a line.
+Put each of these to the plan alongside its own open decisions. If the plan or code already answers one, skip asking it and note it in one line at the end of round 1.
 
 1. **Need**: does this need to exist, or does existing code, the standard library or the platform already do it?
 2. **Place**: where in the flow does the wrong or missing behaviour start, and what logic there changes or is deleted, rather than having a guard, flag or wrapper layered on top?
 3. **Meaning**: **trace** each piece of data the plan reads or writes: do its writers and readers agree on unit, format, nullability and timing?
-4. **Sweep**: every caller, name, config entry, doc, test, stored record and other service the change reaches.
+4. **Sweep**: every caller, name, config entry, doc, test, external contract and other service the change reaches.
 5. **Leftovers**: what the plan replaces, how the old thing is deleted at its source, and what happens to data already written in the old form.
 6. **Pre-mortem**: it shipped and failed a month later; what is the most likely reason, and which assumption under the plan is least certain?
 7. **Alternative**: the strongest other approach, argued at its best, and why this plan beats it.
