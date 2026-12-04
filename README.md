@@ -84,3 +84,11 @@ To check or toggle always-on rules without uninstalling the plugin (keeping `rev
 without the plugin, turn off overlapping rules first (your own `CLAUDE.md`,
 other rule plugins), then run
 `claude plugin eval . --scaffold --allow-tools Write Edit Bash`.
+
+Where `claude plugin eval` refuses shell tools (Windows has no sandbox), run
+`node scripts/run-evals.js [case ...] [--runs N]` instead. It runs each case
+with and without the plugin through `claude -p`, has Claude grade each run
+against the case's graders, and prints score, cost and time per arm. To compare
+with another plugin, add an arm: `--arms with,without,other=<plugin-dir>`. Each run
+spends API credit; set `CLAUDE_BIN` when `claude` is not on `PATH`. The
+baseline runs on your real machine, so it can still find Corbow on disk.

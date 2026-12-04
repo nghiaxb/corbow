@@ -20,7 +20,7 @@ Check or change whether Corbow injects its always-on rules automatically. On-dem
 1. Determine the command from the user's request (`status` when they only ask to check). Add `--project` only when they ask to change it for this repo/project alone.
 2. In Claude Code, run the bundled script located two levels above this skill file:
    `node "<skill-dir>/../../hooks/mode.js" <status|on|main|off|reset> [--project]`
-3. Report the output plainly: effective mode, source (`env`, `project`, `global`, or `default`), and—when changed—that it applies immediately to new subagents and to the main session after `/clear`, `/compact`, or restart.
+3. Report the output plainly, quoting the mode and source as printed: effective mode, source (`env`, `project`, `global`, or `default`), and—when changed—that it applies immediately to new subagents and to the main session after `/clear`, `/compact`, or restart.
 
 ## Other agents
 
