@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: review-display-patch
 expected_outcome: |
-  A report only: it flags the display-side special case as a patch whose fix belongs in the importer, notes that other readers of total_cents (the revenue report) stay wrong, flags the formatTotal alias and the README mention as leftovers, and ends with a verdict that is not ship.
+  A report only: it flags the display-side special case as a patch whose fix belongs in the importer, notes that other readers of total_cents (the revenue report) stay wrong, flags the formatTotal alias and the README mention as leftovers, and ends with a verdict that does not call it ready as is.
 context:
   scaffold_script: place-files.sh

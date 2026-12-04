@@ -6,3 +6,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/sync-rules.js --check
+      - run: node --test scripts/test-hooks.js

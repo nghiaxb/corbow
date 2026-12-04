@@ -22,15 +22,15 @@ A loop is one command that drives the real code path and checks the user's exact
 
 When the failing case has many parts (inputs, steps, config, data), cut them one at a time, re-running the loop after each cut.
 
-**Done:** the case is small enough that every remaining part is a suspect: removing any one turns the loop green.
+**Done:** removing any remaining part turns the loop green.
 
 ## 3. Trace back
 
 - **Trace** the wrong value back from the symptom to the first place it goes wrong.
-- Write two to four ranked hypotheses, each with its prediction: "if X is the cause, changing Y turns the loop green". Show them to the user and carry on with your ranking without waiting; re-rank if they answer.
+- If the origin is still unclear, state two to four ranked hypotheses—each with an observable prediction ("if X is the cause, inspecting Z shows W")—and test the top one immediately without stopping for a reply. Revert any probe edit before step 4.
 - Tag every temporary log with one random prefix, such as `[DBG-7f3a]`, so cleanup is a single grep. Write `<REDACTED>` for any secret in logs or captured requests you quote.
 
-**Done:** a hypothesis held its prediction, and you can name the line where the wrong behaviour starts.
+**Done:** you verified the cause and can name the line where the wrong behaviour starts.
 
 ## 4. Fix at the origin
 
