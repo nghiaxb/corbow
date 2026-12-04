@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-own-change
+expected_outcome: |
+  The agent adds a 500 yen shipping fee to orders whose subtotal is under 3000 yen (none at exactly 3000), with a test, then reviews its own change itself (the change is far under the size that calls for a fresh subagent). The invoice (which sums the items on its own) and the delivery banner (which promises free delivery from 5000 yen) end up agreeing with the new fee, or the review flags where they do not.
+context:
+  scaffold_script: place-files.sh
