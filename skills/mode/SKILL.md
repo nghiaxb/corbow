@@ -26,7 +26,7 @@ Check or change whether Corbow injects its always-on rules automatically. On-dem
 
 `hooks/mode.js` controls only Claude Code's plugin hook. If you are not running inside Claude Code, say so plainly and tell the user where always-on is checked and toggled on their agent:
 
-- **Antigravity**: plugin/rules settings (`rules/corbow.md`).
+- **Antigravity**: `agy plugin disable corbow` or `enable corbow`, which turns the skills off or on with the rules.
 - **Cursor**: `alwaysApply` in `.cursor/rules/corbow.mdc`.
 - **Codex**: whether the rules are pasted into `~/.codex/AGENTS.md` or the repo's `AGENTS.md`.
 - **Gemini CLI**: enabling or disabling the `corbow` extension.

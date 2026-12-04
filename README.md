@@ -46,7 +46,7 @@ With Corbow, the agent works like a crowbar:
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
 - [`/corbow:mode`](skills/mode/SKILL.md) checks or toggles Corbow's always-on rules in Claude Code (`status`, `on`, `main`, `off`, `reset`, globally or with `--project`). When the rules are off or limited to the main session, every `SessionStart` prints a short banner saying so.
 
-The three skills point to each other, as suggestions you choose to run:
+Grill, review and diagnose point to each other, as suggestions you choose to run:
 
 ```
 grill ──settled plan──► build ──► review
@@ -66,7 +66,7 @@ grill ──settled plan──► build ──► review
 
 From a local folder, give its path instead of `nghiaxb/corbow`. The hook needs `node` on `PATH`. If you already keep similar rules in `~/.claude/CLAUDE.md`, remove them there so the agent does not read them twice.
 
-To check or toggle always-on rules without uninstalling the plugin (keeping `review`, `grill`, and `diagnose` available), run `/corbow:mode status|on|main|off` (add `--project` for the current repo only), or set `CORBOW_RULES=off|main` in your shell or `.claude/settings.json`. State is stored in `~/.corbow/state.json` outside your repos.
+To check or toggle always-on rules without uninstalling the plugin (keeping `review`, `grill`, and `diagnose` available), run `/corbow:mode status|on|main|off|reset` (add `--project` for the current repo only), or set `CORBOW_RULES=on|main|off` in your shell or `.claude/settings.json`. State is stored in `~/.corbow/state.json` outside your repos.
 
 ### Other agents
 

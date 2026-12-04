@@ -1,6 +1,6 @@
 ---
 name: corbow
-description: Use on any coding task when no "# Corbow" rules block is already in context, or when the user asks to view the corbow rules.
+description: Use only when the user asks to view or reload the corbow rules and they are not already in context.
 ---
 
 # Corbow

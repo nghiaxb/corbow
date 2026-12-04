@@ -69,4 +69,4 @@ Then the claims, numbered straight through so the user can answer "fix 2 and 5",
 
 Each claim: a title with `file:line`, its case, and where the fix goes. One mistake repeated in several places is one claim that names them all.
 
-End with `Ready: yes.` or `Ready: after 1 and 3.`, then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
+End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`

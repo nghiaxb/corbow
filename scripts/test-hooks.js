@@ -65,7 +65,7 @@ test("global off suppresses rules everywhere and shows OFF banner on SessionStar
     assert.match(out, /Active source: global/);
 
     const session = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sb.repoA, home: sb.home }));
-    assert.match(session.systemMessage, /Corbow rules: OFF \(global\)/);
+    assert.match(session.systemMessage, /Corbow rules: OFF \(global\) — run \/corbow:mode on to re-enable/);
     assert.equal(session.hookSpecificOutput, undefined);
 
     const sub = runScript(injectScript, ["SubagentStart"], { cwd: sb.repoA, home: sb.home });
@@ -100,7 +100,7 @@ test("per-project override isolates one repo and reset restores inheritance", ()
     runScript(modeScript, ["off", "--project"], { cwd: sb.repoA, home: sb.home });
 
     const sessionA = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sb.repoA, home: sb.home }));
-    assert.match(sessionA.systemMessage, /Corbow rules: OFF \(project\)/);
+    assert.match(sessionA.systemMessage, /Corbow rules: OFF \(project\) — run \/corbow:mode reset --project to re-enable/);
     assert.equal(sessionA.hookSpecificOutput, undefined);
 
     const sessionB = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sb.repoB, home: sb.home }));
@@ -150,7 +150,7 @@ test("CORBOW_RULES env overrides persisted state and malformed state.json fails 
         extraEnv: { CORBOW_RULES: "off" },
       })
     );
-    assert.match(envOff.systemMessage, /Corbow rules: OFF \(env\)/);
+    assert.match(envOff.systemMessage, /Corbow rules: OFF \(env\) — unset CORBOW_RULES to re-enable/);
     assert.equal(envOff.hookSpecificOutput, undefined);
   } finally {
     sb.cleanup();
