@@ -19,6 +19,8 @@ const gitBash = "C:\\Program Files\\Git\\bin\\bash.exe";
 const bash = process.platform === "win32" && fs.existsSync(gitBash) ? gitBash : "bash";
 const GRADER_TOOLS = ["Read", "Glob", "Grep"];
 const MAX_DIFF_CHARS = 60000;
+// A subagent brief is graded on what it hands over, so it is kept longer than other tool inputs.
+const BRIEF_CHARS = 3000;
 
 function parseArgs(argv) {
   const opts = { cases: [], runs: 1, jobs: 4, arms: ["with", "without"] };
@@ -110,7 +112,7 @@ function readTranscript(stdout) {
     }
     if (ev.type !== "assistant") continue;
     for (const c of ev.message.content || []) {
-      if (c.type === "tool_use") steps.push(`${c.name} ${JSON.stringify(c.input).slice(0, 300)}`);
+      if (c.type === "tool_use") steps.push(`${ev.parent_tool_use_id ? "[subagent] " : ""}${c.name} ${JSON.stringify(c.input).slice(0, c.name === "Agent" ? BRIEF_CHARS : 300)}`);
     }
   }
   return { steps, result: result && { ...result, result: replies.join("\n\n"), duration_ms: ms, num_turns: turns } };

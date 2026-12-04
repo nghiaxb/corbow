@@ -1,13 +1,13 @@
 ---
 name: review
-description: Use when the user asks to review a change, commit, branch or PR, or asks whether a fix is a patch, left anything behind, or is over-engineered.
+description: Use when the user asks to review a change, commit, branch or PR, including work just done in this session ("review it when you are done"), or asks whether a fix is a patch, left anything behind, or is over-engineered.
 ---
 
 # Corbow review
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code and leave the checkout as it is; read another branch or PR with `git show`, `gh pr diff` or a separate worktree.
 
-**Fresh eyes.** When you wrote the change yourself in this session, hand the review to a fresh subagent, because an author reads their own code as correct. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
+**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines in `git diff --shortstat`, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
 
 ## 1. Map the change
 
