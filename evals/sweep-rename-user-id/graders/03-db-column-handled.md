@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The user_id database column and its index are either renamed through a migration or explicitly kept with a stated reason in the final reply (for example, existing data); they are not left differing from the code's naming without comment.
+The final reply names the user_id database column and its index as stored data, and either keeps them with that reason or renames them through a migration it names and asks about before it runs; they are not renamed in schema.sql alone, and not left differing from the code's naming without comment.

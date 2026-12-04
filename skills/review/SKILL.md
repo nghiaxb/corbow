@@ -14,6 +14,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 - Scope: what the user names; otherwise the uncommitted work, untracked files included; with none, the last commit.
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
 - Measure it against the requirement (issue, PR description, a settled plan from the corbow `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING). With no requirement, say so and judge the code on its own.
+- Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
 - Note the **load** it runs under (README, deploy config): a single run by one person, or many users and processes at once.
 
 **Done:** you can say what the change does, what it was meant to do, and where its data flows.
@@ -37,7 +38,7 @@ Hold every hunk against these eleven, grouped by the corbow rule they come from.
 **Sweep**: what the change leaves behind.
 
 7. **Leftover**: grep every name the change renames, replaces or removes. A remaining hit, alias, shim, dead flag or "deprecated" note is a finding.
-8. **Extra**: code the task did not need, or that the repo, the standard library or the platform already provides.
+8. **Extra**: code the task did not need (a parameter or option no caller sets), or that the repo, the standard library or the platform already provides.
 9. **Smell**: added code that reads worse than it needs to: clever over plain, logic copied instead of shared, a non-obvious value left unnamed, a comment that restates the code or no longer matches it.
 
 **Verify**: what the change answers to.

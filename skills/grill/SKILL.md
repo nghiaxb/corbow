@@ -31,7 +31,7 @@ Map the plan as a decision tree: each decision opens the ones that depend on it.
 
 ## 3. Crowbar questions
 
-Put each of these to the plan alongside its own open decisions. If the plan or code already answers one, skip asking it and note it in one line at the end of round 1.
+Put each of these to the plan alongside its own open decisions. If the plan or code already answers one, skip asking it and note it in one line at the end of the first round of decisions.
 
 1. **Need**: does this need to exist, or does existing code, the standard library or the platform already do it?
 2. **Place**: where in the flow does the wrong or missing behaviour start, and what logic there changes or is deleted, rather than having a guard, flag or wrapper layered on top?
