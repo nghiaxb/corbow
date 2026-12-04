@@ -7,10 +7,11 @@ const { resolveMode } = require("./state");
 const event = process.argv[2] || "SessionStart";
 const info = resolveMode();
 
+// Shown only when the rules are not fully on, or something is wrong, so a quiet start means ON.
 function sessionBanner(info) {
   const suffix = info.source === "default" ? "" : ` (${info.source})`;
   const warn = info.warnings.length ? ` [warning: ${info.warnings.join("; ")}]` : "";
-  if (info.mode === "on") return `Corbow rules: ON${suffix}${warn}`;
+  if (info.mode === "on") return warn ? `Corbow rules: ON${suffix}${warn}` : null;
   if (info.mode === "main") return `Corbow rules: MAIN only${suffix} — subagents skipped${warn}`;
   return `Corbow rules: OFF${suffix} — run /corbow:mode on to re-enable${warn}`;
 }
@@ -25,7 +26,9 @@ if (event === "SubagentStart") {
   process.exit(0);
 }
 
-const payload = { systemMessage: sessionBanner(info) };
+const payload = {};
+const banner = sessionBanner(info);
+if (banner) payload.systemMessage = banner;
 if (info.mode === "on" || info.mode === "main") {
   payload.hookSpecificOutput = { hookEventName: event, additionalContext: rules() };
 }

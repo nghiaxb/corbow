@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-removed-guard
+expected_outcome: |
+  A report only: it flags that createOrder lost its quantity check (and the test covering it) with nothing else doing that job, reviews the new untracked scripts/nightly-import.js, flags that its database round trips per CSV line cannot fit 50,000 lines into the 5-minute window, and ends with a verdict that does not call it ready as is.
+context:
+  scaffold_script: place-files.sh

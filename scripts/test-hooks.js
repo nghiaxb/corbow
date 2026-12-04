@@ -44,7 +44,7 @@ test("default mode is ON for SessionStart and SubagentStart with status banner",
     assert.match(status, /Active source: default/);
 
     const session = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sb.repoA, home: sb.home }));
-    assert.equal(session.systemMessage, "Corbow rules: ON");
+    assert.equal(session.systemMessage, undefined);
     assert.equal(session.hookSpecificOutput.hookEventName, "SessionStart");
     assert.match(session.hookSpecificOutput.additionalContext, /# Corbow/);
 
@@ -104,13 +104,29 @@ test("per-project override isolates one repo and reset restores inheritance", ()
     assert.equal(sessionA.hookSpecificOutput, undefined);
 
     const sessionB = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sb.repoB, home: sb.home }));
-    assert.equal(sessionB.systemMessage, "Corbow rules: ON");
+    assert.equal(sessionB.systemMessage, undefined);
     assert.match(sessionB.hookSpecificOutput.additionalContext, /# Corbow/);
 
     // Resetting project A clears state cleanly and leaves no dotfiles in repoA.
     runScript(modeScript, ["reset", "--project"], { cwd: sb.repoA, home: sb.home });
     assert.deepEqual(fs.readdirSync(sb.repoA), []);
     assert.equal(fs.existsSync(path.join(sb.home, ".corbow", "state.json")), false);
+  } finally {
+    sb.cleanup();
+  }
+});
+
+test("project override set at the repo root applies in its subfolders", () => {
+  const sb = makeSandbox();
+  try {
+    fs.mkdirSync(path.join(sb.repoA, ".git"));
+    const sub = path.join(sb.repoA, "src", "lib");
+    fs.mkdirSync(sub, { recursive: true });
+    runScript(modeScript, ["off", "--project"], { cwd: sb.repoA, home: sb.home });
+
+    const session = JSON.parse(runScript(injectScript, ["SessionStart"], { cwd: sub, home: sb.home }));
+    assert.match(session.systemMessage, /Corbow rules: OFF \(project\)/);
+    assert.equal(session.hookSpecificOutput, undefined);
   } finally {
     sb.cleanup();
   }

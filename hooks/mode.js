@@ -14,7 +14,7 @@ function formatStatus(info) {
   const lines = [
     `Corbow always-on rules: ${DESCRIPTIONS[info.mode]}`,
     `Active source: ${info.source} (global: ${info.globalMode}, project: ${info.projectMode || "inherit"})`,
-    `Project: ${info.cwd}`,
+    `Project: ${info.project}`,
     `State file: ${info.stateFile}${info.stateExists ? "" : " (default, not created)"}`,
   ];
   for (const w of info.warnings) lines.push(`Warning: ${w}`);
@@ -25,7 +25,7 @@ function main(argv = process.argv.slice(2)) {
   const args = [];
   let project = false;
   for (const arg of argv) {
-    if (arg === "--project" || arg === "--here" || arg === "-p") {
+    if (arg === "--project") {
       project = true;
     } else if (arg === "-h" || arg === "--help") {
       console.log("Usage: node hooks/mode.js [status | on | main | off | reset] [--project]");
@@ -57,6 +57,4 @@ function main(argv = process.argv.slice(2)) {
   }
 }
 
-if (require.main === module) main();
-
-module.exports = { formatStatus };
+main();

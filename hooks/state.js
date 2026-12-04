@@ -13,9 +13,19 @@ function normalizeMode(value) {
   return MODES.has(v) ? v : null;
 }
 
+// The repo root (nearest folder holding .git), so a session opened in a subfolder
+// shares the repo's override; outside a repo, the folder itself.
+function projectRoot(cwd) {
+  const start = path.resolve(cwd || process.cwd());
+  for (let dir = start; ; dir = path.dirname(dir)) {
+    if (fs.existsSync(path.join(dir, ".git"))) return dir;
+    if (path.dirname(dir) === dir) return start;
+  }
+}
+
 function projectKey(cwd) {
-  const resolved = path.resolve(cwd || process.cwd());
-  return process.platform === "win32" ? resolved.toLowerCase() : resolved;
+  const root = projectRoot(cwd);
+  return process.platform === "win32" ? root.toLowerCase() : root;
 }
 
 function stateFilePath(homeDir = os.homedir()) {
@@ -87,7 +97,7 @@ function resolveMode({ cwd = process.cwd(), env = process.env, homeDir = os.home
     source,
     globalMode: globalMode || "on",
     projectMode,
-    cwd: path.resolve(cwd),
+    project: projectRoot(cwd),
     stateFile: file,
     stateExists: exists,
     warnings: [warning, envWarning].filter(Boolean),
@@ -121,11 +131,4 @@ function setMode(mode, { project = false, cwd = process.cwd(), homeDir = os.home
   writeState(next, homeDir);
 }
 
-module.exports = {
-  MODES,
-  normalizeMode,
-  projectKey,
-  stateFilePath,
-  resolveMode,
-  setMode,
-};
+module.exports = { resolveMode, setMode };
