@@ -22,7 +22,7 @@ A loop is one command that drives the real code path and checks the user's exact
 
 When the failing case has many parts (inputs, steps, config, data), cut them one at a time, re-running the loop after each cut.
 
-**Done:** removing any remaining part turns the loop green.
+**Done:** removing any remaining part turns the loop green, or the case is already minimal.
 
 ## 3. Trace back
 

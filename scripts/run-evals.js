@@ -202,14 +202,16 @@ async function pool(tasks, jobs) {
 }
 
 function mean(values) {
-  const v = values.filter((x) => typeof x === "number");
+  const v = values.filter(Number.isFinite);
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 
 function summarize(records, cases, arms) {
   const fmt = (x, d) => (x === null ? "-" : x.toFixed(d));
-  const row = (label, rs) =>
-    `| ${label} | ${fmt(mean(rs.map((r) => r.score * 100)), 0)}% | $${fmt(mean(rs.map((r) => r.cost)), 2)} | ${fmt(mean(rs.map((r) => r.seconds)), 0)}s | ${fmt(mean(rs.map((r) => r.turns)), 0)} |`;
+  const row = (label, rs) => {
+    const score = mean(rs.map((r) => (r.score === null ? null : r.score * 100)));
+    return `| ${label} | ${score === null ? "-" : `${score.toFixed(0)}%`} | $${fmt(mean(rs.map((r) => r.cost)), 2)} | ${fmt(mean(rs.map((r) => r.seconds)), 0)}s | ${fmt(mean(rs.map((r) => r.turns)), 0)} |`;
+  };
   const lines = ["| Case / arm | Score | Cost | Time | Turns |", "|---|---|---|---|---|"];
   for (const c of cases) {
     for (const arm of arms) lines.push(row(`${c} / ${arm}`, records.filter((r) => r.case === c && r.arm === arm)));

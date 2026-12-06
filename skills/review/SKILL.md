@@ -7,7 +7,7 @@ description: Use when the user asks to review a change, commit, branch or PR, in
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code and leave the checkout as it is; read another branch or PR with `git show`, `gh pr diff` or a separate worktree.
 
-**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines in `git diff --shortstat`, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
+**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines across `git diff --shortstat` and any new untracked files, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
 
 ## 1. Map the change
 
@@ -15,7 +15,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
 - Measure it against the requirement (issue, PR description, a settled plan from the corbow `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING). With no requirement, say so and judge the code on its own.
 - Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
-- Note the **load** it runs under (README, deploy config): a single run by one person, or many users and processes at once.
+- Note the **load** it runs under (README, deploy config): single-user or multi-user, and which threads, background loops or user actions can run at the same time.
 
 **Done:** you can say what the change does, what it was meant to do, and where its data flows.
 
@@ -26,10 +26,10 @@ Hold every hunk against these eleven, grouped by the corbow rule they come from.
 **Trace**: follow the data.
 
 1. **Bug**: an input the change gets wrong or crashes on (empty, zero, rounding, a time zone), a caller it breaks, or a check it deletes or moves (guard, validation, error path, test) whose job nothing left does.
-2. **Mismatch**: a writer and a reader of the same data that disagree on its meaning.
-3. **Old data**: a change to how data is written that ignores rows, files or caches written before it.
+2. **Mismatch**: a writer and a reader of the same data—backend, bridge or UI—that disagree on its meaning or state (such as a label claiming an action ran when a flag says it did not).
+3. **Old data**: a change to how data is written that ignores rows, files or caches written before it, or a cache whose key drops an input that changes the output.
 4. **Risk**: unvalidated input at a trust boundary, a leaked secret, an error swallowed so data is lost, writes that can half-finish.
-5. **Load**: right for one run, wrong or slow at its **load**: two runs racing on the same data, a query or call per item, work repeated inside a loop, memory or a list that only grows.
+5. **Load**: right for one run, wrong or slow at its **load**: two actions, threads or runs racing on shared state (such as a guard checked before I/O and acted on after), a query or call per item, work repeated inside a loop, memory or a list that only grows.
 
 **Place**: where the fix sits.
 
@@ -62,7 +62,7 @@ A finding is a **claim** until the code backs it.
 
 Start with **The change**: two or three sentences on what it does, plus the load you assumed when it matters.
 
-Then the claims, numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
+Then list every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
 
 - **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load.
 - **Fix in this change**: patch, leftover, mismatch, old data needing migration, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
