@@ -44,15 +44,16 @@ With Corbow, the agent works like a crowbar:
 - [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, a deleted check nothing replaces, names left behind after a rename, a writer and reader that disagree, data written before the fix, a call per row that breaks at real load, code nobody asked for, risky logic with no test. Findings come numbered by severity with a `Ready:` verdict, so you can answer "fix 2 and 5". Report only; when the agent reviews a large change (over about 200 lines) it wrote itself, a fresh subagent does the review.
 - [`/corbow:grill`](skills/grill/SKILL.md) interviews you about a plan before it is built, round by round, each question with a recommended answer. Beyond the plan's own decisions it asks where the change belongs, what it deletes, everything it reaches, and how it will be proven, then writes the settled plan.
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
+- [`/corbow:scan`](skills/scan/SKILL.md) audits a repo or module end to end (bugs, security, load, missing tests, patches, dead code, duplicated logic, unused dependencies and orphaned assets) with the repo's own linters and git history, then verifies every hit as a claim. Report-only by default; when you ask to fix selected findings, cuts one item at a time with verification after each cut.
 - [`/corbow:mode`](skills/mode/SKILL.md) checks or toggles Corbow's always-on rules in Claude Code (`status`, `on`, `main`, `off`, `reset`, globally or with `--project`). When the rules are off or limited to the main session, every `SessionStart` prints a short banner saying so.
 
-Grill, review and diagnose point to each other, as suggestions you choose to run:
+Scan, grill, review and diagnose point to each other, as suggestions you choose to run:
 
 ```
-grill ──settled plan──► build ──► review
-  ▲                                 │
-  │ second fix failed               │ cause unclear
-  └────────── diagnose ◄────────────┘
+scan ──structural refactor──► grill ──settled plan──► build ──► review
+                                ▲                                 │
+                                │ second fix failed               │ cause unclear
+                                └────────── diagnose ◄────────────┘
 ```
 
 ## Install
@@ -66,7 +67,7 @@ grill ──settled plan──► build ──► review
 
 From a local folder, give its path instead of `nghiaxb/corbow`. The hook needs `node` on `PATH`. If you already keep similar rules in `~/.claude/CLAUDE.md`, remove them there so the agent does not read them twice.
 
-To check or toggle always-on rules without uninstalling the plugin (keeping `review`, `grill`, and `diagnose` available), run `/corbow:mode status|on|main|off|reset` (add `--project` for the current repo only), or set `CORBOW_RULES=on|main|off` in your shell or `.claude/settings.json`. State is stored in `~/.corbow/state.json` outside your repos.
+To check or toggle always-on rules without uninstalling the plugin (keeping `review`, `grill`, `diagnose`, and `scan` available), run `/corbow:mode status|on|main|off|reset` (add `--project` for the current repo only), or set `CORBOW_RULES=on|main|off` in your shell or `.claude/settings.json`. State is stored in `~/.corbow/state.json` outside your repos.
 
 ### Other agents
 

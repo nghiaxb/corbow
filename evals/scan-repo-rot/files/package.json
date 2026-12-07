@@ -1,0 +1,5 @@
+{
+  "name": "scan-repo-rot",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}

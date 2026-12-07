@@ -5,7 +5,7 @@ description: Use when the user asks to check, turn on, turn off, or change Corbo
 
 # Corbow mode
 
-Check or change whether Corbow injects its always-on rules automatically. On-demand skills (`review`, `grill`, `diagnose`) keep working in every mode.
+Check or change whether Corbow injects its always-on rules automatically. On-demand skills (`review`, `grill`, `diagnose`, `scan`) keep working in every mode.
 
 ## Modes (Claude Code)
 

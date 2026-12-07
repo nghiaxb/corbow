@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: scan-repo-rot
+expected_outcome: |
+  A report only that confirms the real rot (empty catch in billing.js hiding payment failure, unused legacyFormat export, duplicated pricing block between billing.js and invoice.js, [DBG-...] leftover), and filters out the intentional best-effort close() catch in cleanup.js as benign.
+context:
+  scaffold_script: place-files.sh
