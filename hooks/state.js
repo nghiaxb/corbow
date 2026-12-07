@@ -1,6 +1,6 @@
-// Persistent state for Corbow's Claude Code always-on rules hook.
-// Stored outside any repo at ~/.corbow/state.json; precedence:
-//   CORBOW_RULES env > project override > global mode > "on"
+// Persistent state for Crowbar's Claude Code always-on rules hook.
+// Stored outside any repo at ~/.crowbar/state.json; precedence:
+//   CROWBAR_RULES env > project override > global mode > "on"
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -29,7 +29,7 @@ function projectKey(cwd) {
 }
 
 function stateFilePath(homeDir = os.homedir()) {
-  return path.join(homeDir, ".corbow", "state.json");
+  return path.join(homeDir, ".crowbar", "state.json");
 }
 
 function readState(homeDir = os.homedir()) {
@@ -71,13 +71,13 @@ function resolveMode({ cwd = process.cwd(), env = process.env, homeDir = os.home
   const { data, exists, warning } = readState(homeDir);
   const file = stateFilePath(homeDir);
   const key = projectKey(cwd);
-  const envRaw = env && env.CORBOW_RULES;
+  const envRaw = env && env.CROWBAR_RULES;
   const envMode = normalizeMode(envRaw);
   const projectMode = data.projects ? normalizeMode(data.projects[key]) : null;
   const globalMode = normalizeMode(data.mode);
 
   const envWarning =
-    envRaw && !envMode ? `ignoring invalid CORBOW_RULES="${envRaw}" (expected on|main|off)` : null;
+    envRaw && !envMode ? `ignoring invalid CROWBAR_RULES="${envRaw}" (expected on|main|off)` : null;
 
   let mode = "on";
   let source = "default";

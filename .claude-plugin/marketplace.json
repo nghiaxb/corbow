@@ -1,10 +1,10 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "corbow",
-  "owner": { "name": "corbow" },
+  "name": "crowbar",
+  "owner": { "name": "crowbar" },
   "plugins": [
     {
-      "name": "corbow",
+      "name": "crowbar",
       "source": "./",
       "description": "Trace the data, change in one sweep, verify against an independent source.",
       "category": "productivity"

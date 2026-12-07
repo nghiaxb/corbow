@@ -1,10 +1,10 @@
-# Working on the Corbow repo
+# Working on the Crowbar repo
 
-This repo ships rules and skills to coding agents. This file is for changing the repo itself; the rules users get live in `skills/corbow/SKILL.md`.
+This repo ships rules and skills to coding agents. This file is for changing the repo itself; the rules users get live in `skills/crowbar/SKILL.md`.
 
 ## Rules: one source
 
-- Edit the rules only in `skills/corbow/SKILL.md`, then run `node scripts/sync-rules.js`. It regenerates `rules/corbow.md` (Antigravity) and `.cursor/rules/corbow.mdc`; CI runs it with `--check` and fails on a stale copy, so never edit those two by hand.
+- Edit the rules only in `skills/crowbar/SKILL.md`, then run `node scripts/sync-rules.js`. It regenerates `rules/crowbar.md` (Antigravity) and `.cursor/rules/crowbar.mdc`; CI runs it with `--check` and fails on a stale copy, so never edit those two by hand.
 - `hooks/rules.js` reads the same source for the Claude Code hook, which injects it at session start and into every subagent. Gemini CLI loads the same file through `contextFileName`.
 
 ## Versions
@@ -15,7 +15,7 @@ Bump the version when users would notice the change (a skill or a rule added, ch
 
 ## Skills
 
-- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (as "the corbow `<name>` skill", which reads right in every agent, unlike Claude Code's `/corbow:<name>`). The manifests pick up `skills/` on their own.
+- Adding, renaming or removing a skill: update "What's inside" and the hand-off diagram in `README.md`, and the suggestions in the other skills that name it (as "the crowbar `<name>` skill", which reads right in every agent, unlike Claude Code's `/crowbar:<name>`). The manifests pick up `skills/` on their own.
 - Each skill gets an eval case under `evals/<case>/` (`prompt.md`, `case.yaml`, `graders/`, `files/`, `place-files.sh`), run with `claude plugin eval`, or `node scripts/run-evals.js` where that refuses shell tools.
 
 ## Changing main

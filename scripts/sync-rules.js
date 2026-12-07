@@ -1,4 +1,4 @@
-// Writes the always-on rule files that other agents read, from skills/corbow/SKILL.md,
+// Writes the always-on rule files that other agents read, from skills/crowbar/SKILL.md,
 // and checks that every plugin manifest has the same version.
 //   node scripts/sync-rules.js          write them
 //   node scripts/sync-rules.js --check  exit 1 if any is out of date (CI)
@@ -8,13 +8,13 @@ const rules = require("../hooks/rules");
 
 const root = path.join(__dirname, "..");
 const note =
-  "<!-- Generated from skills/corbow/SKILL.md by scripts/sync-rules.js. Edit that file, then run the script. -->";
+  "<!-- Generated from skills/crowbar/SKILL.md by scripts/sync-rules.js. Edit that file, then run the script. -->";
 const body = `${note}\n\n${rules()}\n`;
 
 const targets = {
-  "rules/corbow.md": "---\ntrigger: always_on\n---\n\n" + body,
-  ".cursor/rules/corbow.mdc":
-    "---\ndescription: Corbow engineering rules: trace the data, change in one sweep, verify against an independent source.\nalwaysApply: true\n---\n\n" +
+  "rules/crowbar.md": "---\ntrigger: always_on\n---\n\n" + body,
+  ".cursor/rules/crowbar.mdc":
+    "---\ndescription: Crowbar engineering rules: trace the data, change in one sweep, verify against an independent source.\nalwaysApply: true\n---\n\n" +
     body,
 };
 

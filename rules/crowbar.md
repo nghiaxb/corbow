@@ -1,11 +1,10 @@
 ---
-description: Corbow engineering rules: trace the data, change in one sweep, verify against an independent source.
-alwaysApply: true
+trigger: always_on
 ---
 
-<!-- Generated from skills/corbow/SKILL.md by scripts/sync-rules.js. Edit that file, then run the script. -->
+<!-- Generated from skills/crowbar/SKILL.md by scripts/sync-rules.js. Edit that file, then run the script. -->
 
-# Corbow
+# Crowbar
 
 ## Engineering
 

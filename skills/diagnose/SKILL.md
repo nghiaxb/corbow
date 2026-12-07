@@ -3,7 +3,7 @@ name: diagnose
 description: Use when the user asks to debug or diagnose a problem, or a bug's cause is unclear, it is flaky, something got slow, or an earlier fix did not hold.
 ---
 
-# Corbow diagnose
+# Crowbar diagnose
 
 Find where the wrong behaviour starts, then fix it there. Work the steps in order; each ends on its **done** line.
 
@@ -36,7 +36,7 @@ When the failing case has many parts (inputs, steps, config, data), cut them one
 
 - Turn the shrunk case into a test that reaches the real path, and watch it fail. If no test can reach it, say so: that is a design finding.
 - Change or delete the wrong logic at the origin. Remove any workaround added downstream for this bug.
-- A loop still red means the hypothesis was wrong: go back to step 3. When a second fix fails, stop and bring the root cause and the design change it needs to the user, suggesting the corbow `grill` skill on that change for them to run.
+- A loop still red means the hypothesis was wrong: go back to step 3. When a second fix fails, stop and bring the root cause and the design change it needs to the user, suggesting the crowbar `grill` skill on that change for them to run.
 
 **Done:** the test passes and the original loop is green.
 

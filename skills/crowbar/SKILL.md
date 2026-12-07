@@ -1,9 +1,9 @@
 ---
-name: corbow
-description: Use only when the user asks to view or reload the corbow rules and they are not already in context.
+name: crowbar
+description: Use only when the user asks to view or reload the crowbar rules and they are not already in context.
 ---
 
-# Corbow
+# Crowbar
 
 ## Engineering
 

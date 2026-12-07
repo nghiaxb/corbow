@@ -1,10 +1,10 @@
 {
-  "name": "corbow",
-  "version": "0.1.5",
+  "name": "crowbar",
+  "version": "0.2.0",
   "description": "Engineering discipline for coding agents: trace the data, change in one sweep, verify against an independent source.",
   "author": { "name": "nghiaxb", "url": "https://github.com/nghiaxb" },
-  "homepage": "https://github.com/nghiaxb/corbow",
-  "repository": "https://github.com/nghiaxb/corbow",
+  "homepage": "https://github.com/nghiaxb/crowbar",
+  "repository": "https://github.com/nghiaxb/crowbar",
   "license": "MIT",
   "keywords": ["guidelines", "best-practices", "coding", "workflow"],
   "hooks": "./hooks/claude-hooks.json"

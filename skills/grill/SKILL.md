@@ -3,7 +3,7 @@ name: grill
 description: Use when the user asks to grill, stress-test or challenge a plan, design, spec or fix before it is built.
 ---
 
-# Corbow grill
+# Crowbar grill
 
 Interview the user about a plan until every decision is settled and the plan puts its change where it belongs: what it changes, what it deletes, what it reaches, and how it will be proven. The result is a settled plan, not code: build nothing until the user confirms it.
 

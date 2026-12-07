@@ -3,7 +3,7 @@ name: review
 description: Use when the user asks to review a change, commit, branch or PR, including work just done in this session ("review it when you are done"), or asks whether a fix is a patch, left anything behind, or is over-engineered.
 ---
 
-# Corbow review
+# Crowbar review
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code and leave the checkout as it is; read another branch or PR with `git show`, `gh pr diff` or a separate worktree.
 
@@ -13,7 +13,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 - Scope: what the user names; otherwise the uncommitted work, untracked files included; with none, the last commit.
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
-- Measure it against the requirement (issue, PR description, a settled plan from the corbow `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING, or coding/testing guides under `docs/`). With no requirement, say so and judge the code on its own.
+- Measure it against the requirement (issue, PR description, a settled plan from the crowbar `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING, or coding/testing guides under `docs/`). With no requirement, say so and judge the code on its own.
 - Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
 - Note the **load** it runs under (README, deploy config): single-user or multi-user, and which threads, background loops or user actions can run at the same time.
 
@@ -21,7 +21,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 ## 2. Look for
 
-Hold every hunk against these eleven, grouped by the corbow rule they come from.
+Hold every hunk against these eleven, grouped by the crowbar rule they come from.
 
 **Trace**: follow the data.
 
@@ -54,7 +54,7 @@ A finding is a **claim** until the code backs it.
 
 - A claim needs a case: this input or situation gives this wrong result, this leftover misleads this reader, these copies will drift apart, or this dead code or mixed-job function can be deleted, split, or replaced by the helper at `<path>`. Without one it is a worry: drop it. A case whose trigger is uncertain (timing, config, a rare path) stays, with what would confirm it.
 - Re-read the lines behind it: the caller is real, the value can be empty, the code is unused. Drop a claim that has a case only when a line you can quote proves it wrong or already handled.
-- Put the fix where the **trace** says it belongs, preferring one that deletes code. When the cause is unclear, the fix is the corbow `diagnose` skill, for the user to run.
+- Put the fix where the **trace** says it belongs, preferring one that deletes code. When the cause is unclear, the fix is the crowbar `diagnose` skill, for the user to run.
 
 **Done:** every claim left has its case and the lines you re-read; the rest are dropped.
 
