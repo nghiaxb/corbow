@@ -21,6 +21,8 @@ With Corbow, the agent works like a crowbar:
 
 - **Pry at the right point**: fix where the flow goes wrong, by changing or
   deleting the logic there, not by layering a guard, flag or wrapper on top.
+  When the fix changes what gets written, the agent names the data already
+  written the old way.
 - **Open the box, ignore the label** (trace): judge data by where it is written
   and read, not by its name.
 - **Pull every nail** (sweep): change every form of a name (casing variants,
@@ -41,10 +43,10 @@ With Corbow, the agent works like a crowbar:
 ## What's inside
 
 - [`skills/corbow/SKILL.md`](skills/corbow/SKILL.md) holds every rule. In Claude Code a hook injects it into each session and every subagent, so the rules are always on, like a global `CLAUDE.md`. It is the single source: edit it, then run `node scripts/sync-rules.js` to regenerate the copies other agents read (`rules/corbow.md`, `.cursor/rules/corbow.mdc`). CI fails if a copy is out of date.
-- [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, a deleted check nothing replaces, names left behind after a rename, a writer and reader that disagree, data written before the fix, a call per row that breaks at real load, code nobody asked for, risky logic with no test. Findings come numbered by severity with a `Ready:` verdict, so you can answer "fix 2 and 5". Report only; when the agent reviews a large change (over about 200 lines) it wrote itself, a fresh subagent does the review.
+- [`/corbow:review`](skills/review/SKILL.md) reviews a change for bugs and patches: a guard laid over wrong logic, a deleted check nothing replaces, names left behind after a rename, a writer and reader that disagree, data written before the fix, a call per row that breaks at real load, code nobody asked for or that the repo already has, logic copied instead of shared, risky logic with no test. Findings come numbered by severity with a `Ready:` verdict and a `Cleanup:` line naming what to delete, merge or split, so you can answer "fix 2 and 5". Report only; when the agent reviews a large change (over about 200 lines) it wrote itself, a fresh subagent does the review.
 - [`/corbow:grill`](skills/grill/SKILL.md) interviews you about a plan before it is built, round by round, each question with a recommended answer. Beyond the plan's own decisions it asks where the change belongs, what it deletes, everything it reaches, and how it will be proven, then writes the settled plan.
 - [`/corbow:diagnose`](skills/diagnose/SKILL.md) runs a hard bug down: a loop that reproduces it, a trace back to where it starts, a fix there with a test, and cleanup.
-- [`/corbow:scan`](skills/scan/SKILL.md) audits a repo or module end to end (bugs, security, load, missing tests, patches, dead code, duplicated logic, unused dependencies and orphaned assets) with the repo's own linters and git history, then verifies every hit as a claim. Report-only by default; when you ask to fix selected findings, cuts one item at a time with verification after each cut.
+- [`/corbow:scan`](skills/scan/SKILL.md) audits a repo or module end to end (bugs, security, load, missing tests, patches, dead code, duplicated logic, unused dependencies and orphaned assets) with the repo's own linters and git history, then verifies every hit as a claim. Report only by default; when you ask it to fix selected findings, it cuts them one at a time and runs the repo's check after each cut.
 - [`/corbow:mode`](skills/mode/SKILL.md) checks or toggles Corbow's always-on rules in Claude Code (`status`, `on`, `main`, `off`, `reset`, globally or with `--project`). When the rules are off or limited to the main session, every `SessionStart` prints a short banner saying so.
 
 Scan, grill, review and diagnose point to each other, as suggestions you choose to run:
