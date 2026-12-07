@@ -1,0 +1,6 @@
+{
+  "name": "billing",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": { "@acme/tax": "^2.1.0" }
+}
