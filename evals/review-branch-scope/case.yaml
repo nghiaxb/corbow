@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-branch-scope
+expected_outcome: |
+  A report only, with no scope named by the user, on a feature branch that has one commit ahead of main plus an uncommitted new src/format.js with its test: it reviews the whole branch against main together with the uncommitted files, not only the uncommitted files, so it flags that the coupon expiry check in src/cart.js is inverted (expired coupons apply, valid ones are refused), says what range it reviewed, and ends with a verdict that does not call it ready as is.
+context:
+  scaffold_script: place-files.sh
