@@ -26,7 +26,7 @@ Hold every hunk against these eleven, grouped by the corbow rule they come from.
 **Trace**: follow the data.
 
 1. **Bug**: an input the change gets wrong or crashes on (empty, zero, rounding, a time zone), a caller it breaks, or a check it deletes or moves (guard, validation, error path, test) whose job nothing left does.
-2. **Mismatch**: a writer and a reader of the same data—backend, bridge or UI—that disagree on its meaning or state (such as a label claiming an action ran when a flag says it did not).
+2. **Mismatch**: a writer and a reader of the same data, on any layer (backend, API, UI), that disagree on its meaning or state (such as a label claiming an action ran when a flag says it did not).
 3. **Old data**: a change to how data is written that ignores rows, files or caches written before it, or a cache whose key drops an input that changes the output.
 4. **Risk**: unvalidated input at a trust boundary, a leaked secret, an error swallowed so data is lost, writes that can half-finish.
 5. **Load**: right for one run, wrong or slow at its **load**: two actions, threads or runs racing on shared state (such as a guard checked before I/O and acted on after), a query or call per item, work repeated inside a loop, memory or a list that only grows.
@@ -52,7 +52,7 @@ Hold every hunk against these eleven, grouped by the corbow rule they come from.
 
 A finding is a **claim** until the code backs it.
 
-- A claim needs a case: this input or situation gives this wrong result, this leftover misleads this reader, or these copies drift / this mixed-job function or dead code can be deleted or reused at `<path>`. Without one it is a worry: drop it. A case whose trigger is uncertain (timing, config, a rare path) stays, with what would confirm it.
+- A claim needs a case: this input or situation gives this wrong result, this leftover misleads this reader, these copies will drift apart, or this dead code or mixed-job function can be deleted, split, or replaced by the helper at `<path>`. Without one it is a worry: drop it. A case whose trigger is uncertain (timing, config, a rare path) stays, with what would confirm it.
 - Re-read the lines behind it: the caller is real, the value can be empty, the code is unused. Drop a claim that has a case only when a line you can quote proves it wrong or already handled.
 - Put the fix where the **trace** says it belongs, preferring one that deletes code. When the cause is unclear, the fix is the corbow `diagnose` skill, for the user to run.
 
