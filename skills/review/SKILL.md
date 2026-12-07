@@ -7,11 +7,11 @@ description: Use when the user asks to review a change, commit, branch or PR, in
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code and leave the checkout as it is; read another branch or PR with `git show`, `gh pr diff` or a separate worktree.
 
-**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines across `git diff --shortstat` and any new untracked files, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
+**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines across the scope's `git diff --shortstat` and any new untracked files, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
 
 ## 1. Map the change
 
-- Scope: what the user names; otherwise the uncommitted work, untracked files included; with none, the last commit.
+- Scope: what the user names (work done in this session counts as named). Otherwise, on a branch other than the default one (`origin/HEAD`, else `main` or `master`), the whole branch: `git diff $(git merge-base <default> HEAD)`, which includes uncommitted edits, plus untracked files. On the default branch, the uncommitted work with untracked files; with none, the last commit.
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
 - Measure it against the requirement (issue, PR description, a settled plan from the crowbar `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING, or coding/testing guides under `docs/`). With no requirement, say so and judge the code on its own.
 - Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
@@ -60,7 +60,7 @@ A finding is a **claim** until the code backs it.
 
 ## 4. Report
 
-Start with **The change**: two or three sentences on what it does, plus the load you assumed when it matters.
+Start with **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
 
 Then list every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
 
