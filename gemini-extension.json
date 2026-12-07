@@ -1,6 +1,6 @@
 {
   "name": "crowbar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Engineering discipline for coding agents: trace the data, change in one sweep, verify against an independent source.",
   "contextFileName": "skills/crowbar/SKILL.md"
 }
