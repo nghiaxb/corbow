@@ -70,4 +70,4 @@ Then list every verified claim from section 3 (trim wording, never a claim), num
 
 Each claim: a title with `file:line`, its case, and where the fix goes. One mistake repeated in several places is one claim that names them all.
 
-End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Cleanup:` (the code to delete, merge into an existing helper, or split—or `none` after checking for duplication, re-implemented helpers and mixed-job functions), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
+End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Cleanup:` (the code to delete, merge into an existing helper, or split, or `none` after checking for duplication, re-implemented helpers and mixed-job functions), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
