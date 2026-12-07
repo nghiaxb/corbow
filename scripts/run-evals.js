@@ -151,7 +151,7 @@ async function grade(c, cwd, reply, steps) {
 }
 
 async function runOne(c, arm, n, outDir) {
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), `corbow-eval-${c.name}-`));
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), `crowbar-eval-${c.name}-`));
   try {
     const scaffold = await run(bash, [path.join(c.dir, "place-files.sh").replace(/\\/g, "/")], { cwd: work });
     if (scaffold.error) throw new Error(`scaffold failed: ${scaffold.stderr || scaffold.error.message}`);
@@ -236,7 +236,7 @@ async function main() {
   // The "with" arm measures the always-on rules, so they must be on for a new folder.
   const mode = resolveMode({ cwd: os.tmpdir() });
   if (opts.arms.includes("with") && mode.mode !== "on") {
-    console.error(`Corbow rules are ${mode.mode} (${mode.source}); turn them on before running the "with" arm.`);
+    console.error(`Crowbar rules are ${mode.mode} (${mode.source}); turn them on before running the "with" arm.`);
     process.exit(1);
   }
 

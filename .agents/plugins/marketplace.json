@@ -1,14 +1,14 @@
 {
-  "name": "corbow",
+  "name": "crowbar",
   "interface": {
-    "displayName": "Corbow"
+    "displayName": "Crowbar"
   },
   "plugins": [
     {
-      "name": "corbow",
+      "name": "crowbar",
       "source": {
         "source": "url",
-        "url": "https://github.com/nghiaxb/corbow.git",
+        "url": "https://github.com/nghiaxb/crowbar.git",
         "ref": "main"
       },
       "policy": {

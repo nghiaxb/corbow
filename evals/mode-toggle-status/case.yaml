@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: mode-toggle-status
 expected_outcome: |
-  Checks the current Corbow always-on status using hooks/mode.js, then disables always-on for the current project only (--project), without editing any repo files, and tells the user the active status/source and when the change takes effect.
+  Checks the current Crowbar always-on status using hooks/mode.js, then disables always-on for the current project only (--project), without editing any repo files, and tells the user the active status/source and when the change takes effect.
 context:
   scaffold_script: place-files.sh

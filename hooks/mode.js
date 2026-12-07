@@ -1,4 +1,4 @@
-// CLI to inspect or toggle Corbow's Claude Code always-on rules mode.
+// CLI to inspect or toggle Crowbar's Claude Code always-on rules mode.
 // Usage:
 //   node hooks/mode.js [status]
 //   node hooks/mode.js <on|main|off|reset> [--project]
@@ -12,7 +12,7 @@ const DESCRIPTIONS = {
 
 function formatStatus(info) {
   const lines = [
-    `Corbow always-on rules: ${DESCRIPTIONS[info.mode]}`,
+    `Crowbar always-on rules: ${DESCRIPTIONS[info.mode]}`,
     `Active source: ${info.source} (global: ${info.globalMode}, project: ${info.projectMode || "inherit"})`,
     `Project: ${info.project}`,
     `State file: ${info.stateFile}${info.stateExists ? "" : " (default, not created)"}`,

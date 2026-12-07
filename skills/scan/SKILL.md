@@ -3,7 +3,7 @@ name: scan
 description: Use when the user asks to scan or audit a whole repo, folder, or module for bugs, risks, load issues, missing tests, and accumulated rot.
 ---
 
-# Corbow scan
+# Crowbar scan
 
 Audit a repo or module end to end: real defects (bugs, security, load, missing tests) and accumulated rot (patches, dead code, duplicated logic, unused dependencies, orphaned assets, leftover markers). Report-only by default: change no code until the user asks to apply selected findings.
 
@@ -13,13 +13,13 @@ Audit a repo or module end to end: real defects (bugs, security, load, missing t
 - Run read-only AST/lint/type/dead-code tools **already installed** in the repo or environment (e.g., `ruff`, `vulture`, `knip`, `tsc --noEmit`, `eslint`, `go vet`, `cargo clippy`), installing nothing.
 - Find the **hotspots**, the most-churned files (`git log --name-only --format= -n 200`, counted per file), and grep for leftover markers and debug output (`TODO`, `FIXME`, `HACK`, `console.log`, `print(`, `debugger`).
 
-**Large repos (over ~80 source files):** do not try to read the whole tree in one pass. Focus your deep reading on **hotspots** (the most-churned files, trust boundaries such as auth, money, parsers and APIs, and files with tool hits). When a subagent tool is available, fan out independent modules in parallel. Name every module or directory you did not read under `Not verified:` and suggest running the corbow `scan` skill on a specific folder for a deeper pass.
+**Large repos (over ~80 source files):** do not try to read the whole tree in one pass. Focus your deep reading on **hotspots** (the most-churned files, trust boundaries such as auth, money, parsers and APIs, and files with tool hits). When a subagent tool is available, fan out independent modules in parallel. Name every module or directory you did not read under `Not verified:` and suggest running the crowbar `scan` skill on a specific folder for a deeper pass.
 
 **Done:** you know the main data flows, assumed load, and have the tool hits.
 
 ## 2. Audit the codebase
 
-Read the core paths, not just the tool hits, and hold them against Corbow's four axes:
+Read the core paths, not just the tool hits, and hold them against Crowbar's four axes:
 
 - **Trace**: bugs (wrong result, crash, missed edge cases), writer/reader **mismatches** on any layer (backend, API, UI), stale cache keys, **risks** (missing trust-boundary validation, leaked secrets, swallowed errors hiding real failures, half-finished writes), and **load** problems (races across threads/actions, query or call per item, unbounded memory/lists).
 - **Place**: **patches** (guards, flags, wrappers, fallbacks for impossible cases) layered over wrong logic instead of fixing the origin.
@@ -47,7 +47,7 @@ List every verified claim numbered straight through (trim wording, never a claim
 
 Each claim: a title with `file:line`, its concrete case, and where the fix goes.
 
-End with `Next:` (which numbers to tackle first, or suggesting the corbow `grill` skill before structural refactors) and `Not verified:` for areas or tools that could not be checked.
+End with `Next:` (which numbers to tackle first, or suggesting the crowbar `grill` skill before structural refactors) and `Not verified:` for areas or tools that could not be checked.
 
 ## Applying fixes
 

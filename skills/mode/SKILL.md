@@ -1,11 +1,11 @@
 ---
 name: mode
-description: Use when the user asks to check, turn on, turn off, or change Corbow's always-on rules mode.
+description: Use when the user asks to check, turn on, turn off, or change Crowbar's always-on rules mode.
 ---
 
-# Corbow mode
+# Crowbar mode
 
-Check or change whether Corbow injects its always-on rules automatically. On-demand skills (`review`, `grill`, `diagnose`, `scan`) keep working in every mode.
+Check or change whether Crowbar injects its always-on rules automatically. On-demand skills (`review`, `grill`, `diagnose`, `scan`) keep working in every mode.
 
 ## Modes (Claude Code)
 
@@ -26,7 +26,7 @@ Check or change whether Corbow injects its always-on rules automatically. On-dem
 
 `hooks/mode.js` controls only Claude Code's plugin hook. If you are not running inside Claude Code, say so plainly and tell the user where always-on is checked and toggled on their agent:
 
-- **Antigravity**: `agy plugin disable corbow` or `enable corbow`, which turns the skills off or on with the rules.
-- **Cursor**: `alwaysApply` in `.cursor/rules/corbow.mdc`.
+- **Antigravity**: `agy plugin disable crowbar` or `enable crowbar`, which turns the skills off or on with the rules.
+- **Cursor**: `alwaysApply` in `.cursor/rules/crowbar.mdc`.
 - **Codex**: whether the rules are pasted into `~/.codex/AGENTS.md` or the repo's `AGENTS.md`.
-- **Gemini CLI**: enabling or disabling the `corbow` extension.
+- **Gemini CLI**: enabling or disabling the `crowbar` extension.
