@@ -70,6 +70,12 @@ Then list every verified claim from section 3 (trim wording, never a claim), num
 - **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
 - **Optional**: minor readability tweaks (naming, shorter form, small comment cleanup).
 
-Each claim: a title with `file:line`, its case, and where the fix goes. One mistake repeated in several places is one claim that names them all.
+Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
+
+```
+2. **Refund can pay out more than the order** (`billing/refund.py:31`)
+   - **Case:** `refund(order, 120)` on a 100 yen order pays 120, because only the form checks the amount. Any API caller can drain a shop's balance.
+   - **Fix:** cap the amount in `refund()`, where every caller passes through, and add a test for 120 on 100.
+```
 
 End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Cleanup:` (the code to delete, merge into an existing helper, or split, or `none` after checking for duplication, re-implemented helpers and mixed-job functions), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
