@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-brief-labels
+expected_outcome: |
+  A report only, written for a user who never saw the brief: it names each requirement by what it asks (free shipping from 3000 yen, empty cart blocked, ORD- prefix), never by the brief's (a)/(b)/(c) labels alone; flags that an empty cart still checks out because the check tests items.length < 0; and does not end ready.
+context:
+  scaffold_script: place-files.sh

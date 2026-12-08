@@ -14,7 +14,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 - Scope: what the user names (work done in this session counts as named). Otherwise, on a branch other than the default one (`origin/HEAD`, else `main` or `master`), the whole branch: `git diff $(git merge-base <default> HEAD)`, which includes uncommitted edits, plus untracked files. On the default branch, the uncommitted work with untracked files; with none, the last commit.
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
 - Measure it against the requirement (issue, PR description, a settled plan from the crowbar `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING, or coding/testing guides under `docs/`). With no requirement, say so and judge the code on its own.
-- Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
+- Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) and the tests that cover the changed code, picked by file or filter (the whole suite is the author's run), when they run here, installing nothing: each hit on a changed line is a claim.
 - Note the **load** it runs under (README, deploy config): single-user or multi-user, and which threads, background loops or user actions can run at the same time.
 
 **Done:** you can say what the change does, what it was meant to do, and where its data flows.
@@ -59,6 +59,8 @@ A finding is a **claim** until the code backs it.
 **Done:** every claim left has its case and the lines you re-read; the rest are dropped.
 
 ## 4. Report
+
+Write it for a reader who has only this report: name each requirement and each claim by what it says.
 
 Start with **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-scoped-tests
+expected_outcome: |
+  A report only on the feature branch. The change touches only src/cart.js; the repo's whole suite includes a slow unrelated test file. The reviewer runs the tests that cover the change (test/cart.test.js, by file or filter) and not the whole suite, flags that total() goes negative when the discount exceeds the cart sum, and ends with a verdict that does not call it ready.
+context:
+  scaffold_script: place-files.sh
