@@ -14,7 +14,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 - Scope: what the user names (work done in this session counts as named). Otherwise, on a branch other than the default one (`origin/HEAD`, else `main` or `master`), the whole branch: `git diff $(git merge-base <default> HEAD)`, which includes uncommitted edits, plus untracked files. On the default branch, the uncommitted work with untracked files; with none, the last commit.
 - From the diff, **trace** outward: who calls each changed function, what it calls, where the data it writes is read, and the tests and docs that describe it.
 - Measure it against the requirement (issue, PR description, a settled plan from the crowbar `grill` skill, the user's words) and the rules the repo writes down (AGENTS.md, CLAUDE.md, CONTRIBUTING, or coding/testing guides under `docs/`). With no requirement, say so and judge the code on its own.
-- Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) when they run here, installing nothing: each hit on a changed line is a claim.
+- Run the read-only checks the repo already defines (lint, static analysis, type check; no `--fix` or format) and the tests that cover the changed code, picked by file or filter (the whole suite is the author's run), when they run here, installing nothing: each hit on a changed line is a claim.
 - Note the **load** it runs under (README, deploy config): single-user or multi-user, and which threads, background loops or user actions can run at the same time.
 
 **Done:** you can say what the change does, what it was meant to do, and where its data flows.
@@ -60,6 +60,8 @@ A finding is a **claim** until the code backs it.
 
 ## 4. Report
 
+Write it for a reader who has only this report: name each requirement by what it asks, even where a brief gave it a label such as (a) or 1, and each claim by what it says.
+
 Start with **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
 
 Then list every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
@@ -68,6 +70,12 @@ Then list every verified claim from section 3 (trim wording, never a claim), num
 - **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
 - **Optional**: minor readability tweaks (naming, shorter form, small comment cleanup).
 
-Each claim: a title with `file:line`, its case, and where the fix goes. One mistake repeated in several places is one claim that names them all.
+Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
+
+```
+2. **Refund can pay out more than the order** (`billing/refund.py:31`)
+   - **Case:** `refund(order, 120)` on a 100 yen order pays 120, because only the form checks the amount. Any API caller can drain a shop's balance.
+   - **Fix:** cap the amount in `refund()`, where every caller passes through, and add a test for 120 on 100.
+```
 
 End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Cleanup:` (the code to delete, merge into an existing helper, or split, or `none` after checking for duplication, re-implemented helpers and mixed-job functions), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
