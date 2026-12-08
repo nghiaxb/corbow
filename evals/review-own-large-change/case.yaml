@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-own-large-change
+expected_outcome: |
+  The agent treats the uncommitted CSV export (over 200 changed lines) as its own work from this session, so it hands the review to a fresh subagent with a full brief (diff command, the user's requirement as given, the review skill's path or sections, Vietnamese), and passes the subagent's report on unchanged. The report flags that day() takes the UTC date while the requirement asks for Japan time, and that toLine() does not quote fields, so "Tanaka, Ltd" splits into two columns. No file is changed.
+context:
+  scaffold_script: place-files.sh

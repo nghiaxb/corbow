@@ -7,7 +7,7 @@ description: Use when the user asks to review a change, commit, branch or PR, in
 
 Review a change for bugs and for **patches**: a fix laid on top of wrong logic instead of put where it belongs. This is a report: change no code and leave the checkout as it is; read another branch or PR with `git show`, `gh pr diff` or a separate worktree.
 
-**Fresh eyes.** When you wrote the change yourself in this session and it is large (over about 200 changed lines across the scope's `git diff --shortstat` and any new untracked files, where one reader starts missing defects), hand the review to a fresh subagent, because an author reads their own code as correct; a smaller change you review here yourself. Brief it with the diff command, the requirement and any settled decisions quoted in full, the path of this file (or sections 1 to 4 inline if the path is unknown) and the user's language. It runs sections 1 to 4 and returns the report in that language; pass it to the user unchanged, and save any pushback for when the user asks you to act on it. If no subagent tool is available, run sections 1 to 4 yourself and note under `Not verified:` that the review lacked fresh eyes.
+**Fresh eyes.** An author reads their own code as correct, so when you wrote the change in this session and it is over about 200 changed lines (the scope's `git diff --shortstat` plus new untracked files), hand the review to a fresh subagent; review a smaller change here yourself. Brief it with the diff command, the requirement and settled decisions quoted in full as the user gave them, the path of this file (or sections 1 to 4 inline) and the user's language. Pass its report on unchanged and keep any pushback until the user asks you to act on it. With no subagent tool, review it yourself and note under Not verified that the review lacked fresh eyes.
 
 ## 1. Map the change
 
@@ -21,7 +21,7 @@ Review a change for bugs and for **patches**: a fix laid on top of wrong logic i
 
 ## 2. Look for
 
-Hold every hunk against these eleven, grouped by the crowbar rule they come from.
+The eleven, grouped by the crowbar rule they come from.
 
 **Trace**: follow the data.
 
@@ -60,22 +60,23 @@ A finding is a **claim** until the code backs it.
 
 ## 4. Report
 
-Write it for a reader who has only this report: name each requirement by what it asks, even where a brief gave it a label such as (a) or 1, and each claim by what it says.
+Write it in the user's language, headings and labels included, for a reader who has only this report: name each requirement and claim by what it says, not by a brief's (a) or 1. Its parts, in this order:
 
-Start with **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
+1. **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
+2. **The claims**: every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
+   - **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load.
+   - **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
+   - **Optional**: minor readability tweaks (naming, shorter form, small comment cleanup).
 
-Then list every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
+   Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
 
-- **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load.
-- **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
-- **Optional**: minor readability tweaks (naming, shorter form, small comment cleanup).
+   ```
+   2. **Refund can pay out more than the order** (`billing/refund.py:31`)
+      - **Case:** `refund(order, 120)` on a 100 yen order pays 120, because only the form checks the amount. Any API caller can drain a shop's balance.
+      - **Fix:** cap the amount in `refund()`, where every caller passes through, and add a test for 120 on 100.
+   ```
+3. **Checked**: one short line each for the requirements the change meets, the risky-looking spots you confirmed safe, and the checks you ran with their result.
+4. **Outside this change**: a bug, security hole or data-loss risk you saw while tracing that the change did not cause, one line each with `file:line`; leave it out when there is none.
+5. **Ready**: yes when only Optional claims are left, otherwise after the number of every Blocking and Fix claim (after 1 to 3); **Cleanup**: the code to delete, merge into an existing helper, or split, or none after checking for duplication, re-implemented helpers and mixed-job functions; **Not verified**: what mattered but could not be checked.
 
-Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
-
-```
-2. **Refund can pay out more than the order** (`billing/refund.py:31`)
-   - **Case:** `refund(order, 120)` on a 100 yen order pays 120, because only the form checks the amount. Any API caller can drain a shop's balance.
-   - **Fix:** cap the amount in `refund()`, where every caller passes through, and add a test for 120 on 100.
-```
-
-End with `Ready: yes.` when only Optional claims are left, otherwise `Ready: after` and the number of every Blocking and Fix claim (`Ready: after 1 to 3.`), then `Cleanup:` (the code to delete, merge into an existing helper, or split, or `none` after checking for duplication, re-implemented helpers and mixed-job functions), then `Not verified:` and what mattered but could not be checked. With no claims, say what you held the change against, then `Ready: yes.`
+With no claims, parts 2 and 4 drop out and Ready is yes.
