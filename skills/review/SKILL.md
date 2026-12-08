@@ -60,7 +60,7 @@ A finding is a **claim** until the code backs it.
 
 ## 4. Report
 
-Write it for a reader who has only this report: name each requirement and each claim by what it says.
+Write it for a reader who has only this report: name each requirement by what it asks, even where a brief gave it a label such as (a) or 1, and each claim by what it says.
 
 Start with **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
 
