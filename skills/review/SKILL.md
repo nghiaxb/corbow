@@ -62,7 +62,7 @@ A finding is a **claim** until the code backs it.
 
 Write it in the user's language, headings and labels included, for a reader who has only this report: name each requirement and claim by what it says, not by a brief's (a) or 1. Its parts, in this order:
 
-1. **The change**: the range you reviewed, then two or three sentences on what it does, plus the load you assumed when it matters.
+1. **The change**: the range you reviewed and how to ask for another (only the last commit, only uncommitted work, or a named commit, branch or PR), then two or three sentences on what it does, plus the load you assumed when it matters.
 2. **The claims**: every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
    - **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load.
    - **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
