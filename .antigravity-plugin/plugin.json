@@ -1,6 +1,6 @@
 {
   "name": "crowbar",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Engineering discipline for coding agents: trace the data, change in one sweep, verify against an independent source.",
   "logo": "assets/logo.png"
 }
