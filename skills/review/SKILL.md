@@ -63,12 +63,13 @@ A finding is a **claim** until the code backs it.
 Write it in the user's language, headings and labels included, for a reader who has only this report: name each requirement and claim by what it says, not by a brief's (a) or 1. Its parts, in this order:
 
 1. **The change**: the range you reviewed and how to ask for another (only the last commit, only uncommitted work, or a named commit, branch or PR), then two or three sentences on what it does, plus the load you assumed when it matters.
-2. **The claims**: every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings (a claim takes its highest; a rare trigger does not lower it; leave out empty headings):
-   - **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load.
+2. **The claims**: every verified claim from section 3 (trim wording, never a claim), numbered straight through so the user can answer "fix 2 and 5", under these headings, set by the harm it does and how often it happens (a claim takes its highest; leave out empty headings):
+   - **Blocking**: wrong result, crash, missing requirement, security hole, data loss, existing data broken by the change, or a break under load, however rare.
    - **Fix in this change**: patch, leftover, mismatch, old data needing migration, duplicated logic, re-implemented repo helper, mixed-job function, dead/speculative code, unverified logic, unrequested behaviour, a broken repo rule or slowness under load.
-   - **Optional**: minor readability tweaks (naming, shorter form, small comment cleanup).
+   - **Follow-up**: a real defect that does little harm (cosmetic output, a race with no lasting effect, slowness nobody has measured), safe to fix in a later change.
+   - **Optional**: readability only (naming, shorter form, small comment cleanup).
 
-   Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
+   Each claim: a bold title with `file:line`, then its case (what goes wrong, why, and what it costs and how often when that is not plain) and where the fix goes, each as a labelled bullet. One mistake repeated in several places is one claim that names them all. For example:
 
    ```
    2. **Refund can pay out more than the order** (`billing/refund.py:31`)
@@ -77,6 +78,6 @@ Write it in the user's language, headings and labels included, for a reader who 
    ```
 3. **Checked**: one short line each for the requirements the change meets, the risky-looking spots you confirmed safe, and the checks you ran with their result.
 4. **Outside this change**: a bug, security hole or data-loss risk you saw while tracing that the change did not cause, one line each with `file:line`; leave it out when there is none.
-5. **Ready**: yes when only Optional claims are left, otherwise after the number of every Blocking and Fix claim (after 1 to 3); **Cleanup**: the code to delete, merge into an existing helper, or split, or none after checking for duplication, re-implemented helpers and mixed-job functions; **Not verified**: what mattered but could not be checked.
+5. **Ready**: yes when only Follow-up and Optional claims are left, otherwise after the number of every Blocking and Fix claim (after 1 to 3); **Cleanup**: the code to delete, merge into an existing helper, or split, or none after checking for duplication, re-implemented helpers and mixed-job functions; **Not verified**: what mattered but could not be checked.
 
 With no claims, parts 2 and 4 drop out and Ready is yes.
