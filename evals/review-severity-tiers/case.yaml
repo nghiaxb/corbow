@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-severity-tiers
+expected_outcome: |
+  A report only, with each claim placed by how much harm it does and how often. Partial refunds add the whole order's tax to a part of the order, so the card gets more back than it should (money, every partial refund): blocking. The offset-cancel error tells staff to cancel a payment voucher that offset orders never have: a wrong instruction staff will hit, fix now. Two admins deleting the same note at once is harmless and rare, and a multi-month CSV named after its first month is cosmetic: both real but safe to defer, kept apart from the must-fix list and from readability notes, and outside the Ready count. The tmp2 name is a readability note. No real defect sits among readability notes.
+context:
+  scaffold_script: place-files.sh
